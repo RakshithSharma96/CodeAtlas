@@ -1,0 +1,53 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# --- Config & validation ---
+pydantic==2.10.4
+pydantic-settings==2.7.1
+email-validator==2.2.0
+
+# --- Database ---
+sqlalchemy==2.0.36
+psycopg[binary]==3.2.3
+alembic==1.14.0
+
+# --- Auth ---
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1
+
+# --- Vector DB ---
+qdrant-client==1.12.1
+
+# --- Embeddings (Milestone 7) ---
+# FastEmbed is the default backend (ONNX Runtime, no PyTorch at inference time).
+# Set EMBEDDING_BACKEND=sentence-transformers to fall back to the PyTorch path.
+# Both produce identical 384-dim vectors for BAAI/bge-small-en-v1.5.
+fastembed>=0.4.0
+# Kept for fallback / EMBEDDING_BACKEND=sentence-transformers
+sentence-transformers==3.3.1
+
+# --- LLM (Groq) ---
+groq==0.13.1
+
+# --- Code parsing ---
+# IMPORTANT: tree-sitter==0.23.2 supports grammar ABI 13-14 only.
+# The grammar wheels below MUST stay in the 0.23.x line (<0.24) because
+# 0.24+ grammars use ABI 15 which raises ValueError: Incompatible Language
+# version at runtime (manifests as QueryError: Impossible pattern).
+# If you upgrade tree-sitter core to 0.24+, you must upgrade ALL grammar
+# wheels to matching 0.24+/0.25.x versions AND update the Query.captures()
+# call in app/services/parsing/tree_sitter_parser.py (API changed in 0.24).
+# NOTE: tree-sitter-languages 1.10.2 pins tree-sitter<0.22 (different C ABI)
+# and is NOT compatible with tree-sitter==0.23.2. Per-language wheels are
+# used instead — see app/services/parsing/languages.py for how to add more.
+tree-sitter==0.23.2
+tree-sitter-python>=0.23.6,<0.24
+tree-sitter-javascript>=0.23.1,<0.24
+tree-sitter-typescript>=0.23.2,<0.24
+
+# --- Utilities ---
+python-dotenv==1.0.1
+httpx==0.28.1

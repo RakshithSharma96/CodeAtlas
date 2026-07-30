@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 24 14% 4%;
+    --foreground: 60 9% 98%;
+    --card: 24 10% 10%;
+    --card-foreground: 60 9% 98%;
+    --popover: 24 10% 10%;
+    --popover-foreground: 60 9% 98%;
+    --primary: 38 92% 44%;
+    --primary-foreground: 24 14% 4%;
+    --secondary: 24 7% 15%;
+    --secondary-foreground: 60 9% 98%;
+    --muted: 24 7% 15%;
+    --muted-foreground: 24 5% 64%;
+    --accent: 24 7% 15%;
+    --accent-foreground: 60 9% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 7% 15%;
+    --input: 24 7% 15%;
+    --ring: 38 92% 44%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Sleek, minimalistic scrollbar matching Impeccable aesthetic */
+  .ca-scroll-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .ca-scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .ca-scroll-thin::-webkit-scrollbar-thumb {
+    @apply bg-zinc-700/50 rounded-full;
+  }
+  .ca-scroll-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-600/80;
+  }
+  
+  /* Fallback for Firefox */
+  .ca-scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.zinc.700 / 50%') transparent;
+  }
+}
