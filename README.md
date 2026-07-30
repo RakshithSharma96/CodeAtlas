@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./frontend/public/logo.png" alt="CodeAtlas Logo" width="120" />
+
   <h1>CodeAtlas</h1>
   <p>An intelligent, AI-powered repository explorer and semantic codebase assistant.</p>
 
