@@ -89,7 +89,7 @@ class Settings(BaseSettings):
         ),
     )
     CHAT_TOP_K: int = Field(
-        default=6,
+        default=4,
         description=(
             "Number of chunks actually sent to the LLM after reranking. "
             "Higher values give more context but consume more of the LLM's "
@@ -108,7 +108,7 @@ class Settings(BaseSettings):
         ),
     )
     CHAT_MAX_TOKENS: int = Field(
-        default=1024,
+        default=2048,
         description=(
             "Maximum tokens the LLM may generate per chat response. "
             "Conservative default for Groq free-tier rate limits."
